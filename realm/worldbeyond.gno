@@ -59,11 +59,8 @@ func Solve(cur realm, chamber int, answer int) {
 
 // Progress returns how many chambers the player has solved.
 func Progress(player address) int {
-	v, ok := progress.Get(player.String())
-	if !ok {
-		return 0
-	}
-	return v.(int)
+	done, _ := progress.Get(player.String()).(int)
+	return done
 }
 
 // Params returns the two puzzle numbers for this player and chamber.
