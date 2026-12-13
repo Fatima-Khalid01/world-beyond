@@ -4,9 +4,9 @@ A first-person browser game with eight chambers that teach how Gno differs from 
 Each solved chamber is checked and recorded by a Gno realm.
 
 ## Play
-Serve the `web` folder (`python3 -m http.server -d web 8000`) and open http://localhost:8000.
+Serve the `docs` folder (`python3 -m http.server -d docs 8000`) and open http://localhost:8000.
 Enter your public g1 address, walk to a gate, press E and solve the puzzle.
-With `REALM` empty in `web/config.js` the game runs in practice mode.
+With `REALM` empty in `docs/config.js` the game runs in practice mode.
 
 ## How the chain part works
 - Puzzle numbers are derived from your address.
@@ -21,7 +21,7 @@ With `REALM` empty in `web/config.js` the game runs in practice mode.
          -gas-fee 1000000ugnot -gas-wanted 20000000 \
          -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <keyname>
 
-3. Set `REALM`, `RPC` and `WEB` in `web/config.js`, then host `web` (GitHub Pages or Vercel).
+3. Set `REALM`, `RPC` and `WEB` in `docs/config.js`, then host `docs` (GitHub Pages or Vercel).
 
 Mainnet: chain id `gnoland-1`, RPC `https://rpc.gno.land:443`. Package paths are permanent.
 Check current fees and gas in the deploy guide before sending.
