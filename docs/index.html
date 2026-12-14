@@ -12,7 +12,11 @@
  h2{margin:0 0 8px;font:600 30px/1.2 Georgia,serif;letter-spacing:.04em;color:#ffe2b8;text-shadow:0 0 24px #ff9d7a66}
  #hud{position:fixed;left:16px;top:14px;background:#0e0b26b0;border:1px solid #ffffff22;border-radius:12px;padding:8px 14px}
  #dots{display:flex;gap:6px;margin-top:4px} #dots i{width:20px;height:7px;border-radius:4px}
- #restart{margin:6px 0 0;padding:3px 10px;font-size:12px}
+ #restart,#bookBtn{margin:6px 0 0;padding:3px 10px;font-size:12px}
+ #banner{position:fixed;left:50%;top:18%;transform:translate(-50%,-8px);text-align:center;opacity:0;transition:.4s;pointer-events:none;width:94vw;text-shadow:0 2px 12px #000}
+ #banner.on{opacity:1;transform:translate(-50%,0)} #banner b{display:block;font:600 34px Georgia,serif;color:#ffe2b8} #banner span{font-size:17px}
+ #book h3{margin:14px 0 2px;color:#ffc9a8} #book p{margin:0;white-space:pre-line}
+ button:disabled{opacity:.4}
  #tip{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#0e0b26c0;border-radius:30px;padding:8px 20px;text-align:center;width:max-content;max-width:94vw}
  #tip:empty{display:none}
  #lesson,#msg{white-space:pre-line} pre{background:#070517;border-left:3px solid #ffb38a;padding:12px 14px;border-radius:8px;overflow:auto;color:#c9f2ff}
@@ -25,22 +29,26 @@
 </head>
 <body>
 <canvas id="view"></canvas>
-<div id="hud" hidden>Gates <b id="count"></b><div id="dots"></div><button id="restart">Start again</button></div>
+<div id="hud" hidden>Gates <b id="count"></b><div id="dots"></div>Gold <b id="coins">0</b> &nbsp; <span id="key"></span><br><button id="bookBtn">Lesson book (B)</button> <button id="restart">Start again</button></div>
+<div id="banner"></div>
+<div id="book" class="panel" hidden><h2>Lesson book</h2><div id="chapters"></div><button id="bookClose">Close</button></div>
 <div id="tip"></div>
 
 <div id="start" class="panel">
  <h2>The World Beyond</h2>
- <p>Eight floating islands. Eight locked gates.<br>Read a short lesson, predict what the code prints, and open the way to the palace.</p>
- <button id="guest">Play without a wallet</button>
+ <p>Eight floating islands. Eight hidden keys. Eight locked gates.<br>Find each key, solve the code puzzle, and claim the treasure in the great hall.</p>
+ <p id="loading">Building the world...</p>
+ <button id="guest" disabled>Play without a wallet</button>
  <p><small>Or save your progress on Gno.land. Enter your public g1 address (never your seed phrase):</small></p>
  <input id="addr" placeholder="g1..." autocomplete="off">
  <p id="startMsg"></p>
- <button id="enter">Enter and save my progress</button>
- <p><small>Move: W A S D or arrow keys · Look: drag the mouse · Open a gate: E</small></p>
+ <button id="enter" disabled>Enter and save my progress</button>
+ <p><small>Move: W A S D or arrow keys · Look: drag the mouse · Run: Shift · Open a gate: E · Lesson book: B</small></p>
 </div>
 
 <div id="win" class="panel" hidden>
- <h2>You reached the palace</h2>
+ <h2>The treasure is yours</h2>
+ <p>Gold collected: <b id="score"></b></p>
  <p>You opened all eight gates. You now know variables, types, conditions, loops, functions, slices, pointers and how a Gno realm remembers state.</p>
  <button id="again">Play again</button><button id="look">Look around</button>
 </div>
@@ -55,8 +63,9 @@
  <span id="chain"></span>
 </div>
 
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script src="config.js"></script>
 <script src="chambers.js"></script>
-<script src="game.js"></script>
+<script type="module" src="game.js"></script>
 </body>
 </html>

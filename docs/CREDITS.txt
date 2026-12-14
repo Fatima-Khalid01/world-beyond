@@ -1,0 +1,2 @@
+3D models: KayKit "Medieval Hexagon Pack" and "Dungeon Remastered" by Kay Lousberg (www.kaylousberg.com), CC0.
+Engine: three.js (MIT), see lib/LICENSE.txt.
