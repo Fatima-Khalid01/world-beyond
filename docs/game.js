@@ -64,7 +64,7 @@ function box(pos, size, color, glow = 0) {
 // The world: one long path with a gate for each chamber.
 const GAP = 16;
 const gateZ = i => -GAP*(i+1);
-const state = { address: "", solved: 0, open: false, playing: false };
+const state = { address: "", solved: 0, open: false, playing: false, save: false };
 const cam = { x: 0, z: 0, yaw: 0, pitch: 0 };
 const keys = {};
 
@@ -115,7 +115,7 @@ function move(dt) {
 const nearGate = () => state.solved < CHAMBERS.length && cam.z - gateZ(state.solved) < 4;
 
 function hud() {
-  $("hud").textContent = `Chambers ${state.solved}/${CHAMBERS.length}` + (CONFIG.REALM ? "" : "  (practice mode: not saved on chain)");
+  $("hud").textContent = `Chambers ${state.solved}/${CHAMBERS.length}` + (state.save ? "" : "  (practice mode: not saved on chain)");
   $("tip").textContent = !state.playing || state.open ? ""
     : state.solved === CHAMBERS.length ? "You have crossed the World Beyond."
     : nearGate() ? `Press E to open ${CHAMBERS[state.solved].name}`
@@ -154,6 +154,14 @@ function openPuzzle() {
 function closePuzzle() { state.open = false; $("puzzle").hidden = true; }
 function advance() { state.solved++; closePuzzle(); }
 
+function button(label, action) {
+  const b = document.createElement("button");
+  b.textContent = label; b.onclick = action;
+  return b;
+}
+
+function start() { state.playing = true; $("start").hidden = true; document.activeElement.blur(); }
+
 function check() {
   const i = state.solved, ch = CHAMBERS[i], [a, b] = params(i+1, state.address);
   const text = $("answer").value.trim();
@@ -161,21 +169,24 @@ function check() {
     $("msg").textContent = "Not yet. Read the code line by line, or use the hint.";
     return;
   }
-  if (!CONFIG.REALM) return advance();
-  $("msg").textContent = "Correct. Now record it on chain with your wallet, then verify.";
+  if (!state.save) {
+    $("msg").textContent = `Correct! The code prints ${Number(text)}.`;
+    $("chain").replaceChildren(button("Open the gate", advance));
+    return;
+  }
+  $("msg").textContent = "Correct! To save it on chain:\n1. Press Sign transaction (opens gno.land).\n2. Run the command shown there, or use Adena.\n3. Come back here and press Verify.";
   const link = document.createElement("a");
   link.className = "btn"; link.target = "_blank"; link.rel = "noopener";
   link.textContent = "Sign transaction";
   link.href = `${CONFIG.WEB}${CONFIG.REALM.replace("gno.land", "")}$help&func=Solve&answer=${Number(text)}&chamber=${i+1}`;
-  const verify = document.createElement("button");
-  verify.textContent = "Verify";
-  verify.onclick = async () => {
+  const verify = button("Verify", async () => {
     try {
       if (await chainProgress() > i) advance();
       else $("msg").textContent = "Not on chain yet. Wait a few seconds and verify again.";
     } catch { $("msg").textContent = "Could not reach the chain. Try again."; }
-  };
-  $("chain").replaceChildren(link, verify);
+  });
+  const skip = button("Continue without saving", () => { state.save = false; advance(); });
+  $("chain").replaceChildren(link, verify, skip);
 }
 
 $("enter").onclick = async () => {
@@ -184,12 +195,17 @@ $("enter").onclick = async () => {
     $("startMsg").textContent = "Enter a g1 address (40 characters)."; return;
   }
   state.address = value;
-  if (CONFIG.REALM) {
+  state.save = Boolean(CONFIG.REALM);
+  if (state.save) {
     try { state.solved = await chainProgress(); }
     catch { $("startMsg").textContent = "Could not reach the chain. Try again."; return; }
   }
   if (state.solved > 0) cam.z = gateZ(state.solved-1) - 3;
-  state.playing = true; $("start").hidden = true;
+  start();
+};
+$("guest").onclick = () => {
+  state.address = "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5"; // sample numbers only
+  state.save = false; state.solved = 0; start();
 };
 $("check").onclick = check;
 $("close").onclick = closePuzzle;
