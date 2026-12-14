@@ -11,7 +11,7 @@
  .panel[hidden]{display:none}
  #hud{position:fixed;left:16px;top:12px;text-shadow:0 0 6px #000}
  #tip{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);text-shadow:0 0 6px #000;text-align:center;width:94vw}
- pre{background:#05081a;padding:12px;border-radius:8px;overflow:auto}
+ #lesson,#msg{white-space:pre-line} pre{background:#05081a;padding:12px;border-radius:8px;overflow:auto}
  input{width:100%;padding:9px;background:#05081a;color:#eef;border:1px solid #4a63c8;border-radius:8px}
  button,a.btn{display:inline-block;margin:10px 8px 0 0;padding:9px 16px;background:#4a63c8;color:#fff;border:0;border-radius:8px;cursor:pointer;text-decoration:none}
 </style>
@@ -27,7 +27,8 @@
  <p>Your public g1 address (never your seed phrase):</p>
  <input id="addr" placeholder="g1..." autocomplete="off">
  <p id="startMsg"></p>
- <button id="enter">Enter the world</button>
+ <button id="enter">Enter and save my progress</button><button id="guest">Play without a wallet</button>
+ <p>New here? Choose "Play without a wallet". Read the lesson, predict what the code prints, open the gate.</p>
  <p>Move: W A S D or arrow keys. Look: drag the mouse. Open a chamber: E.</p>
 </div>
 
