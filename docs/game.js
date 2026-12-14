@@ -252,7 +252,7 @@ function hud() {
   [...$("dots").children].forEach((d, i) => d.style.background =
     i < state.solved ? "#"+color(CHAMBERS[i].color).getHexString() : "#ffffff30");
   $("tip").textContent = !state.playing || state.open ? ""
-    : state.solved === N ? "Open the golden chest in the great hall."
+    : state.won ? "You claimed the treasure. Well done!" : state.solved === N ? "Open the golden chest in the great hall."
     : nearGate() ? (hasKey() ? `Press E to open ${CHAMBERS[state.solved].name}` : "Locked. Find the key first: follow the golden light.")
     : hasKey() ? "Walk to the gate." : "Find the key: follow the golden light.";
 }
